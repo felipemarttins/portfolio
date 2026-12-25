@@ -3,68 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Felipe Martins — Publicidade, Web e Mídia Paga</title>
-<meta name="description" content="Publicitário com foco em web e mídia paga. Landing pages, campanhas e mensuração para gerar resultado.">
+<title>Felipe Martins — Web e Mídia Paga que converte</title>
+<meta name="description" content="Publicitário com foco em web e mídia paga. Landing pages rápidas, Google Ads, Meta Ads e mensuração com GA4 e GTM.">
 <style>
-  :root { --bg:#1e1e2e; --card:#26263a; --text:#f4f4f8; --muted:#b8b8c8; --accent:#f5c542; }
-  * { box-sizing:border-box; margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-  body { background:var(--bg); color:var(--text); line-height:1.6; }
-  main { max-width:880px; margin:0 auto; padding:64px 24px; }
-  .tag { color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13px; }
-  h1 { font-size:clamp(36px,6vw,64px); line-height:1.05; margin:16px 0; }
-  p.lead { color:var(--muted); font-size:20px; max-width:640px; }
-  .cta { display:inline-block; margin-top:32px; background:var(--accent); color:#111; padding:14px 24px; border-radius:999px; font-weight:700; text-decoration:none; }
-  section { margin-top:64px; }
-  h2 { font-size:28px; margin-bottom:20px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:var(--card); padding:24px; border-radius:16px; }
-  .card h3 { margin-bottom:8px; }
-  .card p { color:var(--muted); }
-  footer { margin-top:80px; color:var(--muted); font-size:14px; }
+  :root{
+    --bg:#09090b; --panel:#101014; --card:#14141a; --line:#26262f;
+    --text:#fafafa; --muted:#a1a1aa; --accent:#f5c542; --accent2:#8b5cf6;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  /* Nav — inspirado em shadcn/ui: borda fina, blur, tipografia limpa */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(9,9,11,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;color:var(--muted);font-size:14px}
+  .links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line);transition:.2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--text);color:#09090b;border-color:var(--text)}
+  .btn-ghost{background:transparent;color:var(--text)}
+  .btn-ghost:hover{border-color:#3f3f4a}
+  @media(max-width:720px){.links{display:none}}
+  /* Hero — inspirado em templates Tailwind/Cruip: gradiente, badge, hierarquia forte */
+  .hero{position:relative;overflow:hidden;padding:96px 0 72px;text-align:center}
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:560px;background:radial-gradient(closest-side,rgba(245,197,66,.22),transparent),radial-gradient(closest-side at 70% 20%,rgba(139,92,246,.25),transparent);pointer-events:none}
+  .hero>*{position:relative}
+  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:6px 14px;border-radius:999px;font-size:13px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+  h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.04em;margin:28px auto 20px;max-width:860px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),#ff8a5c,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:clamp(17px,2.4vw,21px);max-width:680px;margin:0 auto}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:48px;color:var(--muted);font-size:13px}
+  .tools span{border:1px solid var(--line);padding:7px 13px;border-radius:999px;background:var(--panel)}
+  section{padding:72px 0}
+  .kicker{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;text-align:center}
+  h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.03em;line-height:1.1;text-align:center;margin:14px auto 16px;max-width:720px}
+  .sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 44px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,var(--card),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.2s}
+  .card:hover{border-color:#3a3a46;transform:translateY(-3px)}
+  .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(245,197,66,.12);color:var(--accent);font-size:21px;margin-bottom:18px}
+  .card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .num{font-size:13px;color:var(--accent);font-weight:800;letter-spacing:.1em}
+  .case-result{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .case-result strong{color:var(--text)}
+  .cta-box{border:1px solid var(--line);border-radius:28px;padding:56px 28px;text-align:center;background:radial-gradient(600px 240px at 50% 0,rgba(245,197,66,.16),transparent),var(--panel)}
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Felipe<span>.</span>Martins</a>
+    <nav class="links">
+      <a href="#servicos">Serviços</a><a href="#metodo">Método</a><a href="#cases">Cases</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary" href="mailto:felipemarttins@gmail.com">Falar comigo</a>
+  </div>
+</header>
+
 <main>
-  <p class="tag">Publicidade · Web · Mídia Paga</p>
-  <h1>Felipe Martins</h1>
-  <p class="lead">Ajudo marcas a vender mais com landing pages rápidas, campanhas bem mensuradas e criativo pensado para conversão.</p>
-  <a class="cta" href="mailto:felipemarttins@gmail.com">Falar sobre um projeto</a>
+  <div class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="dot"></span> Publicitário · Web e mídia paga</span>
+      <h1>Tráfego que vira <em>cliente</em>, não só clique.</h1>
+      <p class="lead">Landing pages rápidas, Google Ads e Meta Ads bem estruturados e mensuração de verdade com GA4 e GTM — para você saber exatamente o que vende.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:felipemarttins@gmail.com">Quero vender mais →</a>
+        <a class="btn btn-ghost" href="#cases">Ver cases</a>
+      </div>
+      <div class="tools" aria-label="Ferramentas">
+        <span>Google Ads</span><span>Meta Ads</span><span>GA4</span><span>Google Tag Manager</span><span>Figma</span><span>Landing pages</span>
+      </div>
+    </div>
+  </div>
 
-  <section>
-    <h2>O que eu faço</h2>
-    <div class="grid">
-      <div class="card"><h3>Mídia paga</h3><p>Google Ads e Meta Ads com estrutura, segmentação e otimização por resultado, não por clique.</p></div>
-      <div class="card"><h3>Web e landing pages</h3><p>Páginas leves, rápidas e focadas em conversão, prontas para receber tráfego pago.</p></div>
-      <div class="card"><h3>Mensuração</h3><p>GA4, Google Tag Manager e pixel configurados para você saber o que realmente vende.</p></div>
+  <section id="servicos">
+    <div class="wrap">
+      <p class="kicker">Serviços</p>
+      <h2>Tudo que sua campanha precisa, num lugar só</h2>
+      <p class="sub">Estratégia, página e mídia alinhados desde o primeiro dia, sem depender de três fornecedores diferentes.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">◎</div><h3>Mídia paga</h3><p>Google Ads e Meta Ads com estrutura, segmentação e otimização por resultado — leads e vendas, não vaidade.</p></article>
+        <article class="card"><div class="icon">▦</div><h3>Web e landing pages</h3><p>Páginas leves, rápidas no celular e focadas em uma ação: chamar no WhatsApp, pedir orçamento ou comprar.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Mensuração</h3><p>GA4, GTM e pixel configurados e testados, para cada real investido ter origem e retorno claros.</p></article>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Como trabalho</h2>
-    <div class="grid">
-      <div class="card"><h3>1. Estratégia</h3><p>Entendo o negócio, o público e a oferta antes de subir qualquer campanha.</p></div>
-      <div class="card"><h3>2. Execução</h3><p>Landing page, criativo e campanha alinhados, com rastreamento desde o primeiro dia.</p></div>
-      <div class="card"><h3>3. Otimização</h3><p>Leitura de dados, teste A/B e ajuste contínuo de verba, público e mensagem.</p></div>
+  <section id="metodo">
+    <div class="wrap">
+      <p class="kicker">Método</p>
+      <h2>Simples, transparente e orientado a dados</h2>
+      <p class="sub">Você sabe o que está sendo feito, quanto custa e o que está voltando.</p>
+      <div class="grid">
+        <article class="card"><p class="num">01</p><h3>Estratégia</h3><p>Entendo seu negócio, público e oferta antes de subir qualquer campanha.</p></article>
+        <article class="card"><p class="num">02</p><h3>Execução</h3><p>Landing page, criativo e campanha no ar, com rastreamento desde o primeiro clique.</p></article>
+        <article class="card"><p class="num">03</p><h3>Otimização</h3><p>Leitura de dados, testes e ajuste contínuo de verba, público e mensagem.</p></article>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Cases</h2>
-    <p style="color:var(--muted); margin-bottom:20px;">Espaço reservado para os seus resultados reais. Troque os textos abaixo pelos dados de cada cliente, sem inventar número: desafio, estratégia e resultado medido.</p>
-    <div class="grid">
-      <div class="card"><h3>Case 1 — [Cliente / segmento]</h3><p><strong>Desafio:</strong> [qual era o problema]<br><strong>Estratégia:</strong> [Google Ads, Meta Ads, landing page]<br><strong>Resultado:</strong> [leads, vendas, ROAS ou CPL medido]</p></div>
-      <div class="card"><h3>Case 2 — [Cliente / segmento]</h3><p><strong>Desafio:</strong> [qual era o problema]<br><strong>Estratégia:</strong> [canais e oferta]<br><strong>Resultado:</strong> [resultado medido no GA4 / Ads]</p></div>
-      <div class="card"><h3>Case 3 — [Cliente / segmento]</h3><p><strong>Desafio:</strong> [qual era o problema]<br><strong>Estratégia:</strong> [landing page + mensuração]<br><strong>Resultado:</strong> [taxa de conversão, antes e depois]</p></div>
+  <section id="cases">
+    <div class="wrap">
+      <p class="kicker">Cases</p>
+      <h2>Resultados reais, sem número inventado</h2>
+      <p class="sub">Espaço reservado para os seus cases. Me passe cliente, desafio e resultado medido que eu publico aqui.</p>
+      <div class="grid">
+        <article class="card"><h3>[Cliente / segmento]</h3><p>Desafio e estratégia da campanha, em linguagem simples para o próximo cliente entender.</p><p class="case-result"><strong>Resultado:</strong> [leads, vendas, ROAS ou CPL medido]</p></article>
+        <article class="card"><h3>[Cliente / segmento]</h3><p>O que foi feito em mídia, página e mensuração para destravar o resultado.</p><p class="case-result"><strong>Resultado:</strong> [resultado medido no GA4 / Ads]</p></article>
+        <article class="card"><h3>[Cliente / segmento]</h3><p>Antes e depois da landing page e do rastreamento, com o aprendizado do teste.</p><p class="case-result"><strong>Resultado:</strong> [taxa de conversão, antes e depois]</p></article>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Vamos conversar?</h2>
-    <p style="color:var(--muted);">Me conta o que você vende, para quem, e qual resultado quer gerar. Eu respondo com os próximos passos, sem enrolação.</p>
-    <a class="cta" href="mailto:felipemarttins@gmail.com">felipemarttins@gmail.com</a>
+  <section id="contato">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Vamos fazer sua próxima campanha vender?</h2>
+        <p class="sub">Me conta o que você vende, para quem, e qual resultado quer gerar. Eu respondo com os próximos passos, sem enrolação.</p>
+        <a class="btn btn-primary" href="mailto:felipemarttins@gmail.com">felipemarttins@gmail.com</a>
+      </div>
+    </div>
   </section>
-
-  <footer>© Felipe Martins — Publicitário, web e mídia paga.</footer>
 </main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© Felipe Martins — Publicitário, web e mídia paga.</span>
+    <span>Design inspirado em shadcn/ui e templates Tailwind.</span>
+  </div>
+</footer>
 </body>
 </html>
