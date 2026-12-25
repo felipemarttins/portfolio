@@ -30,3 +30,15 @@ Contato: felipemarttins@gmail.com
 - Evoluir o design no Figma e refletir aqui no código
 
 Criado com ajuda da Sol.
+
+## Referências de design
+
+Repositórios bons para estudar e evoluir o design deste portfólio:
+
+- [shadcn-ui/ui](https://github.com/shadcn-ui/ui) — componentes acessíveis e bem desenhados, referência atual de UI
+- [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) — framework CSS utilitário para construir landing page rápido
+- [cruip/tailwind-landing-page-template](https://github.com/cruip/tailwind-landing-page-template) — template de landing page em Tailwind, bom para referência de hero e seções
+- [saadeghi/daisyui](https://github.com/saadeghi/daisyui) — biblioteca de componentes Tailwind pronta para usar
+- [RyanFitzgerald/devportfolio](https://github.com/RyanFitzgerald/devportfolio) — portfólio minimalista em Astro + Tailwind
+- [radix-ui/primitives](https://github.com/radix-ui/primitives) — primitivas acessíveis para design system
+- [birobirobiro/awesome-shadcn-ui](https://github.com/birobirobiro/awesome-shadcn-ui) — lista curada de recursos shadcn/ui
